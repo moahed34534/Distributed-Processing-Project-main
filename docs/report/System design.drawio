@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="System design" id="jmS4BI-kzyXM6mbXn3et">
+    <mxGraphModel dx="1373" dy="947" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="07O0CNQqs1DUxti4O_wa-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontSize=13;fontStyle=1;" value="Graphical interface (Tkinter)&lt;br&gt;Configure &amp;amp; Run  |  Live Monitor  |  Results" vertex="1">
+          <mxGeometry height="90" width="1040" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#bac8d3;strokeColor=#23445d;strokeWidth=1.5;fontSize=13;fontStyle=1;" value="Experiment controller (runner)&lt;br&gt;reads the config, loops the repetitions,&lt;br&gt;builds the RunResult, checks the stop event" vertex="1">
+          <mxGeometry height="100" width="500" x="310" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontSize=13;" value="Problems&lt;br&gt;K-Means  |  Monte Carlo&lt;br&gt;generate data, cut chunks,&lt;br&gt;combine partial results" vertex="1">
+          <mxGeometry height="120" width="280" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontSize=13;" value="Executors, one interface&lt;br&gt;Sequential  |  Multi-core&lt;br&gt;Distributed (Dask LocalCluster)&lt;br&gt;same chunk tasks to all three" vertex="1">
+          <mxGeometry height="120" width="330" x="350" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=1.5;fontSize=13;" value="Schedulers and load balancing&lt;br&gt;static assign  |  dynamic order&lt;br&gt;make_uneven, rebalance" vertex="1">
+          <mxGeometry height="120" width="370" x="710" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#bac8d3;strokeColor=#23445d;strokeWidth=1.5;fontSize=13;" value="Monitoring engine&lt;br&gt;CPU, RAM, active workers, completed&lt;br&gt;and failed tasks, per-task timings" vertex="1">
+          <mxGeometry height="110" width="430" x="40" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#bac8d3;strokeColor=#23445d;strokeWidth=1.5;fontSize=13;" value="Results engine&lt;br&gt;store (JSON lines)  |  four charts&lt;br&gt;CSV export  |  PDF report" vertex="1">
+          <mxGeometry height="110" width="560" x="520" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-8" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-9" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-10" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-11" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-12" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-13" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="07O0CNQqs1DUxti4O_wa-14" edge="1" parent="1" source="07O0CNQqs1DUxti4O_wa-6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#5b6878;strokeWidth=1.5;" target="07O0CNQqs1DUxti4O_wa-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
